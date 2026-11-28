@@ -1,0 +1,395 @@
+{
+  "id": "m01-l01",
+  "moduleId": "m02",
+  "order": 1,
+  "kind": "studio",
+  "status": "extended",
+  "durationMinutes": 45,
+  "title": {
+    "en": "Variables, Types & Compound Interest",
+    "uz": "O'zgaruvchilar, Turlar va Murakkab Foiz"
+  },
+  "subtitle": {
+    "en": "Turn UZS/USD currency exchange and bank compound interest equations into live, self-checking Python 3.12 programs.",
+    "uz": "UZS/USD valyuta ayirboshlash va bank murakkab foiz formulalarini jonli, o'zini tekshiruvchi Python 3.12 dasturlariga aylantiring."
+  },
+  "objectives": [
+    {
+      "en": "Store financial parameters in clean snake_case variables (int, float, str).",
+      "uz": "Moliyaviy ko'rsatkichlarni toza snake_case o'zgaruvchilarda saqlash (int, float, str)."
+    },
+    {
+      "en": "Convert text from input() into numbers with float() to prevent TypeError.",
+      "uz": "TypeError oldini olish uchun input() matnini float() orqali songa aylantirish."
+    },
+    {
+      "en": "Translate algebraic exponentiation into Python ** and format currency with round() and f-strings.",
+      "uz": "Algebraik darajani Python ** operatoriga o'tkazish va valyutani round() hamda f-string bilan formatlash."
+    }
+  ],
+  "mathBridge": {
+    "formula": "A = P · (1 + r / n)^(n · t)",
+    "formulaCaption": {
+      "en": "Standard Compound Interest Equation → Python: final_amount = principal * (1 + rate / n) ** (n * years)",
+      "uz": "Standart Murakkab Foiz Tenglamasi → Python: final_amount = principal * (1 + rate / n) ** (n * years)"
+    },
+    "explanation": {
+      "en": "In economics and mathematics, you write implicit multiplication like P(1+r) and ^ for exponents. Python requires explicit * for every multiplication and ** for powers — and = assigns a value rather than stating an equation.",
+      "uz": "Iqtisodiyot va matematikada ko'paytirish belgisiz P(1+r) va daraja uchun ^ yozasiz. Python'da har bir ko'paytirish uchun aniq *, daraja uchun esa ** yozish shart — = esa tenglama emas, qiymat saqlash buyrug'idir."
+    },
+    "economicsContext": {
+      "en": "Used daily in Tashkent commercial banks (22% UZS term deposits vs 6% USD deposits) and Central Bank of Uzbekistan FX desk conversions.",
+      "uz": "Toshkent tijorat banklarida (22% UZS omonatlari va 6% USD omonatlari) hamda O'zbekiston Markaziy banki valyuta hisob-kitoblarida har kuni qo'llaniladi."
+    }
+  },
+  "primm": {
+    "predictCode": "deposit = \"500\"\nrate = 2\nresult = deposit * rate\nprint(result)",
+    "question": {
+      "en": "Before running this code: what will Python print when multiplying a quoted string \"500\" by the integer 2?",
+      "uz": "Kodni ishga tushirmasdan oldin: qo'shtirnoq ichidagi \"500\" matnini 2 butun soniga ko'paytirganda Python nima chiqaradi?"
+    },
+    "choices": [
+      {
+        "label": {
+          "en": "1000",
+          "uz": "1000"
+        },
+        "detail": {
+          "en": "Numeric multiplication",
+          "uz": "Sonli ko'paytirish"
+        }
+      },
+      {
+        "label": {
+          "en": "500500",
+          "uz": "500500"
+        },
+        "detail": {
+          "en": "String repetition (text repeated twice)",
+          "uz": "Matnni takrorlash (2 marta yonma-yon)"
+        }
+      },
+      {
+        "label": {
+          "en": "TypeError crash",
+          "uz": "TypeError xatosi"
+        },
+        "detail": {
+          "en": "Cannot multiply text and integer",
+          "uz": "Matn va butun sonni ko'paytirib bo'lmaydi"
+        }
+      },
+      {
+        "label": {
+          "en": "500.0",
+          "uz": "500.0"
+        },
+        "detail": {
+          "en": "Converted automatically to float",
+          "uz": "Avtomatik float ga aylanadi"
+        }
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Because \"500\" is wrapped in quotes, its type is str (text), not int. Multiplying a string by an integer repeats the text — producing \"500500\"! That is why forgetting float() around input() creates silent financial bugs (or crashes with TypeError when multiplying by a float like 1.22).",
+      "uz": "\"500\" qo'shtirnoq ichida bo'lgani uchun uning turi int emas, str (matn). Matnni butun songa ko'paytirish uni takrorlaydi — natija \"500500\" chiqadi! Shu sababli input() atrofida float() yozishni unutish yashirin moliyaviy xatolar (yoki 1.22 ga ko'paytirganda TypeError) keltirib chiqaradi."
+    }
+  },
+  "liveExamples": [
+    {
+      "id": "ex-demo-fx",
+      "title": {
+        "en": "Example A — UZS to USD Exchange Desk",
+        "uz": "A-misol — UZS dan USD ga valyuta ayirboshlash"
+      },
+      "summary": {
+        "en": "Uses underscored numbers (12_850_000) for readability, divides by the CBU exchange rate, and rounds cleanly to 2 decimal places.",
+        "uz": "O'qishga qulay bo'lishi uchun pastki chiziqli sonlar (12_850_000) ishlatiladi, MB kursiga bo'linadi va 2 xonagacha yaxlitlanadi."
+      },
+      "code": "amount_uzs = 12_850_000\nusd_rate = 12_850.0\n\namount_usd = round(amount_uzs / usd_rate, 2)\nprint(f\"{amount_uzs:,} UZS = ${amount_usd:,.2f} USD\")"
+    },
+    {
+      "id": "ex-demo-compound",
+      "title": {
+        "en": "Example B — Monthly Compounded UZS Deposit",
+        "uz": "B-misol — Oylik kapitallashadigan UZS omonati"
+      },
+      "summary": {
+        "en": "Compares simple interest against monthly compounding (n = 12) on a 20,000,000 UZS deposit at 22% APR over 3 years.",
+        "uz": "20,000,000 UZS omonat uchun 3 yilga 22% yillik stavkada oddiy foiz va oylik kapitallashish (n = 12) farqini hisoblaydi."
+      },
+      "code": "principal = 20_000_000\nannual_rate = 0.22\nyears = 3\ncompounds_per_year = 12\n\nsimple_total = principal * (1 + annual_rate * years)\ncompound_total = principal * (1 + annual_rate / compounds_per_year) ** (compounds_per_year * years)\nextra_gain = round(compound_total - simple_total, 2)\n\nprint(f\"Simple interest total:   {simple_total:,.2f} UZS\")\nprint(f\"Compound interest total: {compound_total:,.2f} UZS\")\nprint(f\"Compounding bonus:      +{extra_gain:,.2f} UZS\")"
+    }
+  ],
+  "parsons": {
+    "prompt": {
+      "en": "Assemble a clean Python function that computes compound interest and prints the rounded result. Put lines in the right order, apply 4-space indentation inside the function, and move the 1 buggy distractor line to the Unused Tray.",
+      "uz": "Murakkab foizni hisoblab, yaxlitlangan natijani chiqaruvchi Python funksiyasini yig'ing. Qatorlarni to'g'ri tartibga keltiring, funksiya ichida 4 probelli surish qo'ying va 1 ta xato (chalg'ituvchi) qatorni Keraksizlar qutisiga o'tkazing."
+    },
+    "hint": {
+      "en": "Start with `def compound_value(...):` at indent 0. Lines inside the function need indent 1 (4 spaces). Watch out for the `^` exponent bug!",
+      "uz": "0-surishdagi `def compound_value(...):` qatori bilan boshlang. Funksiya ichidagi qatorlar 1-daraja (4 probel) surilishi kerak. `^` daraja xatosidan ehtiyot bo'ling!"
+    },
+    "lines": [
+      {
+        "id": "p1",
+        "code": "def compound_value(principal, rate, years):",
+        "correctIndent": 0
+      },
+      {
+        "id": "p2",
+        "code": "amount = principal * (1 + rate) ** years",
+        "correctIndent": 1
+      },
+      {
+        "id": "p3",
+        "code": "return round(amount, 2)",
+        "correctIndent": 1
+      },
+      {
+        "id": "p4",
+        "code": "final_usd = compound_value(1000, 0.08, 5)",
+        "correctIndent": 0
+      },
+      {
+        "id": "p5",
+        "code": "print(f\"Final balance: ${final_usd}\")",
+        "correctIndent": 0
+      },
+      {
+        "id": "p_distractor",
+        "code": "amount = principal * (1 + rate) ^ years",
+        "correctIndent": 1,
+        "isDistractor": true
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "ex-1-fx",
+      "title": {
+        "en": "UZS to USD Interactive Converter",
+        "uz": "UZS dan USD ga interaktiv konvertor"
+      },
+      "difficulty": "foundation",
+      "prompt": {
+        "en": "Read two numbers using input(): first the amount in UZS (`uzs_amount`), then the exchange rate (`fx_rate`). Convert both with float(), compute `usd_amount = round(uzs_amount / fx_rate, 2)`, and print a line containing the exact USD amount.",
+        "uz": "input() yordamida ikkita son o'qing: avval UZS summasi (`uzs_amount`), keyin kurs (`fx_rate`). Ikkalasini float() bilan songa aylantiring, `usd_amount = round(uzs_amount / fx_rate, 2)` ni hisoblang va aniq USD qiymatini print() qiling."
+      },
+      "starterCode": "# Step 1: Read UZS amount and exchange rate from Test Inputs\nuzs_amount = float(input(\"UZS amount: \"))\nfx_rate = float(input(\"USD/UZS rate: \"))\n\n# Step 2: Calculate usd_amount rounded to 2 decimal places\nusd_amount = 0  # Replace this formula\n\n# Step 3: Print the converted amount\nprint(f\"USD: {usd_amount}\")\n",
+      "sampleInputs": "25700000\n12850",
+      "hint": {
+        "en": "Divide uzs_amount by fx_rate and wrap the division inside round(..., 2): `usd_amount = round(uzs_amount / fx_rate, 2)`.",
+        "uz": "uzs_amount ni fx_rate ga bo'ling va round(..., 2) ichiga oling: `usd_amount = round(uzs_amount / fx_rate, 2)`."
+      },
+      "solutionCode": "uzs_amount = float(input(\"UZS amount: \"))\nfx_rate = float(input(\"USD/UZS rate: \"))\n\nusd_amount = round(uzs_amount / fx_rate, 2)\nprint(f\"USD: {usd_amount}\")\n",
+      "tests": [
+        {
+          "id": "t1-types",
+          "label": {
+            "en": "Inputs converted to float numbers",
+            "uz": "Kiritmalar float sonlarga aylantirilgan"
+          },
+          "testCode": "assert isinstance(uzs_amount, (int, float)), 'uzs_amount must be numeric'\nassert isinstance(fx_rate, (int, float)), 'fx_rate must be numeric'",
+          "failHint": {
+            "en": "Make sure both input() calls are wrapped in float(...).",
+            "uz": "Ikkala input() chaqiruvini float(...) ichiga olganingizni tekshiring."
+          }
+        },
+        {
+          "id": "t2-formula",
+          "label": {
+            "en": "usd_amount equals round(uzs_amount / fx_rate, 2)",
+            "uz": "usd_amount qiymati round(uzs_amount / fx_rate, 2) ga teng"
+          },
+          "testCode": "expected = round(uzs_amount / fx_rate, 2)\nassert abs(usd_amount - expected) < 1e-9, f'Expected {expected}, got {usd_amount}'",
+          "failHint": {
+            "en": "Check your division formula: usd_amount = round(uzs_amount / fx_rate, 2).",
+            "uz": "Bo'lish formulasini tekshiring: usd_amount = round(uzs_amount / fx_rate, 2)."
+          }
+        },
+        {
+          "id": "t3-stdout",
+          "label": {
+            "en": "Console output displays the converted USD value",
+            "uz": "Konsolda hisoblangan USD qiymati chop etilgan"
+          },
+          "testCode": "expected_str = str(round(uzs_amount / fx_rate, 2))\nassert expected_str in __stdout__ or f'{round(uzs_amount / fx_rate, 2):.2f}' in __stdout__, 'Printed output must include the USD result'",
+          "failHint": {
+            "en": "Use print(f\"USD: {usd_amount}\") so the calculated value appears in the console.",
+            "uz": "Hisoblangan qiymat konsolda ko'rinishi uchun print(f\"USD: {usd_amount}\") dan foydalaning."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex-2-compound",
+      "title": {
+        "en": "Compound Interest Calculator",
+        "uz": "Murakkab foiz kalkulyatori"
+      },
+      "difficulty": "applied",
+      "prompt": {
+        "en": "Given `principal = 15_000_000` (UZS), `annual_rate = 0.22`, `years = 4`, and `n = 12` (monthly compounding), calculate `final_balance` using `P * (1 + r / n) ** (n * t)` rounded to 2 decimals, and `total_interest = round(final_balance - principal, 2)`.",
+        "uz": "`principal = 15_000_000` (UZS), `annual_rate = 0.22`, `years = 4` va `n = 12` (oylik kapitallashish) berilgan. `P * (1 + r / n) ** (n * t)` formulasi bilan `final_balance` ni (2 xonagacha yaxlitlab) va `total_interest = round(final_balance - principal, 2)` ni hisoblang."
+      },
+      "starterCode": "principal = 15_000_000\nannual_rate = 0.22\nyears = 4\nn = 12\n\n# Compute final_balance and total_interest (rounded to 2 decimals)\nfinal_balance = 0\ntotal_interest = 0\n\nprint(f\"Final balance:  {final_balance:,.2f} UZS\")\nprint(f\"Interest earned: {total_interest:,.2f} UZS\")\n",
+      "hint": {
+        "en": "Remember parentheses around `(n * years)` in the exponent: `principal * (1 + annual_rate / n) ** (n * years)`.",
+        "uz": "Daraja qismida `(n * years)` ni qavs ichiga olishni unutmang: `principal * (1 + annual_rate / n) ** (n * years)`."
+      },
+      "solutionCode": "principal = 15_000_000\nannual_rate = 0.22\nyears = 4\nn = 12\n\nfinal_balance = round(principal * (1 + annual_rate / n) ** (n * years), 2)\ntotal_interest = round(final_balance - principal, 2)\n\nprint(f\"Final balance:  {final_balance:,.2f} UZS\")\nprint(f\"Interest earned: {total_interest:,.2f} UZS\")\n",
+      "tests": [
+        {
+          "id": "t1-balance",
+          "label": {
+            "en": "final_balance matches monthly compounding formula",
+            "uz": "final_balance oylik murakkab foiz formulasiga mos"
+          },
+          "testCode": "expected = round(15_000_000 * (1 + 0.22 / 12) ** (12 * 4), 2)\nassert abs(final_balance - expected) < 0.01, f'Expected {expected}, got {final_balance}'",
+          "failHint": {
+            "en": "Did you divide annual_rate by n AND multiply the exponent by n? Check `(1 + annual_rate / n) ** (n * years)`.",
+            "uz": "annual_rate ni n ga bo'lib, darajani (n * years) ga ko'paytirganingizni tekshiring."
+          }
+        },
+        {
+          "id": "t2-rounded",
+          "label": {
+            "en": "final_balance rounded cleanly to 2 decimal places",
+            "uz": "final_balance 2 ta o'nlik xonagacha yaxlitlangan"
+          },
+          "testCode": "assert final_balance == round(final_balance, 2), 'Wrap final_balance in round(..., 2)'",
+          "failHint": {
+            "en": "Wrap your formula in round(..., 2).",
+            "uz": "Formulangizni round(..., 2) ichiga oling."
+          }
+        },
+        {
+          "id": "t3-interest",
+          "label": {
+            "en": "total_interest equals final_balance minus principal",
+            "uz": "total_interest qiymati final_balance minus principal ga teng"
+          },
+          "testCode": "expected_int = round(final_balance - principal, 2)\nassert abs(total_interest - expected_int) < 0.01, f'Expected {expected_int}, got {total_interest}'",
+          "failHint": {
+            "en": "Subtract the original principal from final_balance: round(final_balance - principal, 2).",
+            "uz": "final_balance dan boshlang'ich principal ni ayiring: round(final_balance - principal, 2)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex-3-fisher",
+      "title": {
+        "en": "Faded Example — Fisher Real Interest Rate",
+        "uz": "Chala namuna — Fisher real foiz stavkasi"
+      },
+      "difficulty": "faded",
+      "prompt": {
+        "en": "A UZS deposit pays 22% nominal interest (`nominal_rate = 0.22`) while annual inflation is 9.8% (`inflation_rate = 0.098`). Complete the Fisher equation `real_rate = (1 + nominal_rate) / (1 + inflation_rate) - 1`, then compute `real_rate_pct = round(real_rate * 100, 2)`.",
+        "uz": "UZS omonati 22% nominal foiz (`nominal_rate = 0.22`) beradi, yillik inflyatsiya esa 9.8% (`inflation_rate = 0.098`). Fisher tenglamasini to'ldiring: `real_rate = (1 + nominal_rate) / (1 + inflation_rate) - 1`, so'ng `real_rate_pct = round(real_rate * 100, 2)` ni hisoblang."
+      },
+      "starterCode": "nominal_rate = 0.22\ninflation_rate = 0.098\n\n# Fill in the blanks (replace ___)\nreal_rate = (1 + nominal_rate) / (1 + inflation_rate) - 1\nreal_rate_pct = 0  # Convert real_rate to percentage rounded to 2 decimals\n\nprint(f\"Real return after inflation: {real_rate_pct}%\")\n",
+      "hint": {
+        "en": "Multiply `real_rate` by 100 and round to 2 decimal places: `real_rate_pct = round(real_rate * 100, 2)`.",
+        "uz": "`real_rate` ni 100 ga ko'paytiring va 2 xonagacha yaxlitlang: `real_rate_pct = round(real_rate * 100, 2)`."
+      },
+      "solutionCode": "nominal_rate = 0.22\ninflation_rate = 0.098\n\nreal_rate = (1 + nominal_rate) / (1 + inflation_rate) - 1\nreal_rate_pct = round(real_rate * 100, 2)\n\nprint(f\"Real return after inflation: {real_rate_pct}%\")\n",
+      "tests": [
+        {
+          "id": "t1-fisher",
+          "label": {
+            "en": "Fisher real_rate computed accurately",
+            "uz": "Fisher real_rate aniq hisoblangan"
+          },
+          "testCode": "expected = (1 + 0.22) / (1 + 0.098) - 1\nassert abs(real_rate - expected) < 1e-6, f'Expected {expected:.6f}, got {real_rate}'",
+          "failHint": {
+            "en": "Use the exact Fisher formula: (1 + nominal_rate) / (1 + inflation_rate) - 1.",
+            "uz": "Aniq Fisher formulasidan foydalaning: (1 + nominal_rate) / (1 + inflation_rate) - 1."
+          }
+        },
+        {
+          "id": "t2-pct",
+          "label": {
+            "en": "real_rate_pct equals 11.11%",
+            "uz": "real_rate_pct qiymati 11.11% ga teng"
+          },
+          "testCode": "assert real_rate_pct == 11.11, f'Expected 11.11, got {real_rate_pct}'",
+          "failHint": {
+            "en": "Multiply real_rate by 100 and wrap in round(..., 2).",
+            "uz": "real_rate ni 100 ga ko'paytirib round(..., 2) bilan yaxlitlang."
+          }
+        }
+      ]
+    }
+  ],
+  "bonusChallenge": {
+    "title": {
+      "en": "Rule of 72 vs Exact Doubling Time",
+      "uz": "72 qoidasi va aniq ikki barobar oshish vaqti"
+    },
+    "prompt": {
+      "en": "Import `math` and compare the banker's mental shortcut `72 / rate_pct` against the exact logarithmic formula `math.log(2) / math.log(1 + r)` for an annual deposit rate of 22%. Print both values and the approximation error in years!",
+      "uz": "`math` modulini import qiling va 22% yillik stavka uchun bankirlarning `72 / rate_pct` tezkor qoidasini aniq logarifmik formula `math.log(2) / math.log(1 + r)` bilan solishtiring. Ikkala qiymatni va farqni chop eting!"
+    },
+    "starterCode": "import math\n\nrate_pct = 22\nr = rate_pct / 100\n\napprox_years = 72 / rate_pct\nexact_years = math.log(2) / math.log(1 + r)\nerror = abs(approx_years - exact_years)\n\nprint(f\"Rule of 72:   {approx_years:.2f} years\")\nprint(f\"Exact time:   {exact_years:.2f} years\")\nprint(f\"Difference:   {error:.3f} years\")\n",
+    "hint": {
+      "en": "Try changing rate_pct to 6 (USD deposit) and 22 (UZS deposit) to see where Rule of 72 is most accurate!",
+      "uz": "72 qoidasi qaysi stavkada aniqroq ishlashini ko'rish uchun rate_pct ni 6 (USD) va 22 (UZS) qilib sinab ko'ring!"
+    }
+  },
+  "instructorNotes": {
+    "hook": {
+      "en": "Ask the room: 'If a Tashkent bank offers 22% in UZS vs 6% in USD, how much extra money does monthly compounding create on 20 million UZS in 3 years?' Let two students guess before opening Example B.",
+      "uz": "Auditoriyadan so'rang: 'Toshkent banki UZS da 22%, USD da 6% taklif qilsa, 20 mln so'mda 3 yil ichida oylik kapitallashish oddiy foizdan qancha ko'p daromad beradi?' B-misolni ochishdan oldin 2 talabadan taxmin oling."
+    },
+    "intentionalError": {
+      "title": {
+        "en": "Live Demo: Why input() Crashes Without float()",
+        "uz": "Jonli ko'rsatuv: float() siz input() nega xato beradi"
+      },
+      "code": "amount = input(\"Deposit UZS: \")\nprint(amount * 1.22)",
+      "takeaway": {
+        "en": "Run this live on the projector so the class sees TypeError: can't multiply sequence by non-int of type 'float' AND the bilingual Traceback Decoder card appear.",
+        "uz": "Proyektorda jonli ishga tushiring — talabalar TypeError xatosi va ikki tilli Traceback Decoder kartasi qanday yordam berishini ko'rsin."
+      }
+    },
+    "pacingCue": {
+      "en": "0–8 min: PRIMM Predict + 45s silent vote + 90s neighbor debate. 8–18 min: Live Examples & intentional TypeError. 18–26 min: Parsons puzzle. 26–42 min: Exercises 1–3. 42–45 min: Bonus Rule of 72.",
+      "uz": "0–8 daq: PRIMM Bashorat + 45s ovoz + 90s muhokama. 8–18 daq: Jonli misollar va TypeError demo. 18–26 daq: Parsons. 26–42 daq: 1–3 amaliyot. 42–45 daq: Bonus 72 qoidasi."
+    },
+    "commonQuestions": [
+      {
+        "q": {
+          "en": "Why does 12_850_000 have underscores?",
+          "uz": "Nega 12_850_000 sonida pastki chiziqlar bor?"
+        },
+        "a": {
+          "en": "Python ignores underscores inside numeric literals — they act like visual thousands separators so students do not miscount zeros.",
+          "uz": "Python sonlar ichidagi pastki chiziqlarni e'tiborsiz qoldiradi — ular nollarni adashtirmaslik uchun vizual ajratgich vazifasini bajaradi."
+        }
+      },
+      {
+        "q": {
+          "en": "Can we write ^ instead of ** like in Excel?",
+          "uz": "Excel dagidek ** o'rniga ^ yozsa bo'ladimi?"
+        },
+        "a": {
+          "en": "No! In Python `2 ^ 3` equals `1` (bitwise XOR), whereas `2 ** 3` equals `8`. Always use `**` for exponents.",
+          "uz": "Yo'q! Python'da `2 ^ 3` natijasi `1` (bitwise XOR) chiqadi, `2 ** 3` esa `8`. Daraja uchun har doim `**` yozing."
+        }
+      },
+      {
+        "q": {
+          "en": "What happens if I accidentally write `while True:`?",
+          "uz": "Tasodifan `while True:` yozib qo'ysam nima bo'ladi?"
+        },
+        "a": {
+          "en": "Our Web Worker stops any script after 5 seconds automatically and restarts Python cleanly without losing your editor code.",
+          "uz": "Web Worker har qanday kodni 5 soniyadan keyin avtomatik to'xtatadi va muharrirdagi kodingizni yo'qotmasdan Python'ni qayta ishga tushiradi."
+        }
+      }
+    ]
+  }
+}

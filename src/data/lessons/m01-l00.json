@@ -1,0 +1,360 @@
+{
+  "id": "m01-l00",
+  "moduleId": "m01",
+  "order": 0,
+  "kind": "guided",
+  "status": "published",
+  "durationMinutes": 15,
+  "title": {
+    "en": "Absolute Zero: Live Coffee Shop Board",
+    "uz": "Mutlaq Nol: Jonli Qahvaxona Tablosi"
+  },
+  "subtitle": {
+    "en": "Run your very first Python line, edit the message yourself, predict two lines in order, and fix your first real error — all on a live order board.",
+    "uz": "Birinchi Python qatoringizni ishga tushiring, xabarni o'zingiz o'zgartiring, ikki qator tartibini bashorat qiling va birinchi haqiqiy xatoni tuzating."
+  },
+  "goal": {
+    "en": "By the end of this 15-minute lesson, you will run Python code, change displayed text, predict top-to-bottom output order, and explain what print(), parentheses, and quotes do.",
+    "uz": "Ushbu 15 daqiqalik dars oxirida siz Python kodini ishga tushira olasiz, ekrandagi matnni o'zgartirasiz, yuqoridan pastga chiqish tartibini bashorat qilasiz hamda print(), qavslar va qo'shtirnoq vazifasini tushuntira olasiz."
+  },
+  "snippets": {
+    "coffee_single": {
+      "id": "coffee_single",
+      "code": "print(\"Order 07\")"
+    },
+    "coffee_edit": {
+      "id": "coffee_edit",
+      "code": "print(\"Order 07\")"
+    },
+    "coffee_two_lines": {
+      "id": "coffee_two_lines",
+      "code": "print(\"Order 07\")\nprint(\"Ready\")"
+    },
+    "coffee_anatomy": {
+      "id": "coffee_anatomy",
+      "code": "print(\"Order 07\")"
+    },
+    "coffee_missing_quote": {
+      "id": "coffee_missing_quote",
+      "code": "print(\"Order 07)"
+    },
+    "cloakroom_task": {
+      "id": "cloakroom_task",
+      "code": "print(\"Coat ready\")\nprint(\"Ticket 14\")"
+    }
+  },
+  "concepts": [
+    {
+      "conceptId": "print-line-anatomy",
+      "lifeExample": {
+        "en": "Like a barista typing an order number into the pickup screen above the counter.",
+        "uz": "Barista buyurtma raqamini peshtaxta ustidagi ekranga chiqarishi kabi."
+      },
+      "explanation": {
+        "en": "Every part of `print(\"Order 07\")` has one clear job. Click each part below to see what it tells Python.",
+        "uz": "`print(\"Order 07\")` qatoridagi har bir belgining aniq vazifasi bor. Python ga nima deyishini ko'rish uchun har bir qismni bosing."
+      },
+      "snippetRef": "coffee_anatomy",
+      "visual": {
+        "template": "line-anatomy",
+        "data": {
+          "scene": "coffee-board",
+          "parts": [
+            {
+              "id": "function",
+              "token": "print",
+              "label": {
+                "en": "print — command",
+                "uz": "print — buyruq"
+              },
+              "lifeExample": {
+                "en": "Pressing the 'Display on screen' button.",
+                "uz": "«Ekranga chiqar» tugmasini bosish."
+              },
+              "explanation": {
+                "en": "`print` sends a message to the output screen.",
+                "uz": "`print` xabarni chiqish ekraniga yuboradi."
+              },
+              "boardPreview": "Order 07"
+            },
+            {
+              "id": "parens",
+              "token": "( ... )",
+              "label": {
+                "en": "( ) — parentheses",
+                "uz": "( ) — qavslar"
+              },
+              "lifeExample": {
+                "en": "The tray holding what you hand to the display.",
+                "uz": "Ekranga uzatilayotgan narsani ushlab turuvchi patnis."
+              },
+              "explanation": {
+                "en": "Parentheses wrap what we pass into the `print` call.",
+                "uz": "Qavslar `print` buyrug'iga nimani uzatayotganimizni ko'rsatadi."
+              },
+              "boardPreview": "Order 07"
+            },
+            {
+              "id": "quotes",
+              "token": "\"Order 07\"",
+              "label": {
+                "en": "\" \" — quotes",
+                "uz": "\" \" — qo'shtirnoqlar"
+              },
+              "lifeExample": {
+                "en": "Start and end markers on a label — the markers stay in code, only the text appears on the board.",
+                "uz": "Yorliqning boshlanish va tugash chegarasi — belgilar kodda qoladi, tabloga faqat matn chiqadi."
+              },
+              "explanation": {
+                "en": "Quotes mark the exact start and end of text. Python displays the words inside them without the quotes.",
+                "uz": "Qo'shtirnoqlar matnning aniq boshlanishi va tugashini belgilaydi. Python ularning ichidagi matnni qo'shtirnoqsiz chiqaradi."
+              },
+              "boardPreview": "Order 07"
+            }
+          ]
+        }
+      },
+      "tryIt": {
+        "en": "Click each part above, then press Run to confirm how the board shows only the text inside the quotes.",
+        "uz": "Yuqoridagi har bir qismni bosing, so'ng tablo faqat qo'shtirnoq ichidagi matnni chiqarishini ko'rish uchun Ishga tushirish ni bosing."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1-first-run",
+      "order": 1,
+      "kind": "first-run",
+      "scene": "coffee-board",
+      "title": {
+        "en": "First Run",
+        "uz": "Birinchi ishga tushirish"
+      },
+      "question": {
+        "en": "What will appear on the coffee shop board when you run this single line of Python?",
+        "uz": "Ushbu bitta Python qatorini ishga tushirsangiz, qahvaxona tablosida nima chiqadi?"
+      },
+      "actionPrompt": {
+        "en": "Press Run right away — no edits needed yet.",
+        "uz": "Hozircha hech narsani o'zgartirmasdan Ishga tushirish tugmasini bosing."
+      },
+      "takeaway": {
+        "en": "`print()` sends a value straight to the output. Every time you click Run, real Python 3.12 executes your line and updates the board.",
+        "uz": "`print()` qiymatni to'g'ridan-to'g'ri chiqishga yuboradi. Har safar Ishga tushirish ni bosganingizda haqiqiy Python 3.12 kodingizni bajaradi va tablo yangilanadi."
+      },
+      "snippetRef": "coffee_single"
+    },
+    {
+      "id": "step-2-first-edit",
+      "order": 2,
+      "kind": "first-edit",
+      "scene": "coffee-board",
+      "title": {
+        "en": "Your First Edit",
+        "uz": "Birinchi o'zgartirish"
+      },
+      "question": {
+        "en": "Can you make the board announce a different order — like `Order 12` or your own text?",
+        "uz": "Tablo boshqa buyurtmani — masalan `Order 12` yoki o'zingiz xohlagan matnni ko'rsatishi uchun nimani o'zgartirasiz?"
+      },
+      "actionPrompt": {
+        "en": "Change `07` (or the whole text) inside the quotes, guess the result, and press Run.",
+        "uz": "Qo'shtirnoq ichidagi `07` ni (yoki butun matnni) o'zgartiring, natijani taxmin qiling va Ishga tushirish ni bosing."
+      },
+      "takeaway": {
+        "en": "Python displays whatever exact text you place inside the quotes — numbers, words, or a whole new message.",
+        "uz": "Python qo'shtirnoq ichiga nimani yozsangiz — raqam, so'z yoki yangi xabar — aynan o'shani chiqaradi."
+      },
+      "snippetRef": "coffee_edit"
+    },
+    {
+      "id": "step-3-two-lines",
+      "order": 3,
+      "kind": "two-lines",
+      "scene": "coffee-board",
+      "title": {
+        "en": "Two Lines in Order",
+        "uz": "Ikki qator tartibi"
+      },
+      "question": {
+        "en": "Which message will appear first on the board?",
+        "uz": "Qaysi yozuv birinchi chiqadi?"
+      },
+      "actionPrompt": {
+        "en": "Pick your prediction, press Run, then use Swap lines to flip the code and run again.",
+        "uz": "Taxminingizni tanlang, Ishga tushirish ni bosing, keyin Qatorlarni almashtirish tugmasi bilan tartibni o'zgartirib yana sinab ko'ring."
+      },
+      "takeaway": {
+        "en": "Python runs one line at a time from top to bottom. Swapping lines in code immediately changes the order on the board.",
+        "uz": "Python qatorlarni yuqoridan pastga ketma-ket bajaradi. Koddagi qatorlarni almashtirish tablo tartibini darhol o'zgartiradi."
+      },
+      "snippetRef": "coffee_two_lines",
+      "allowSwapLines": true,
+      "prediction": {
+        "prompt": {
+          "en": "Before running, which line shows up first?",
+          "uz": "Ishga tushirishdan oldin, qaysi qator birinchi ko'rinadi?"
+        },
+        "choices": [
+          {
+            "en": "Order 07 first, then Ready",
+            "uz": "Avval Order 07, keyin Ready"
+          },
+          {
+            "en": "Ready first, then Order 07",
+            "uz": "Avval Ready, keyin Order 07"
+          }
+        ],
+        "correctIndex": 0,
+        "feedbackCorrect": {
+          "en": "Right! Line 1 runs before line 2 — press Run to watch both appear in order.",
+          "uz": "To'g'ri! 1-qator 2-qatordan oldin bajariladi — ikkalasini tartib bilan ko'rish uchun Ishga tushirish ni bosing."
+        },
+        "feedbackWrong": {
+          "en": "Close — Python reads top to bottom just like a page. Press Run to see line 1 appear first!",
+          "uz": "Biroz adashdingiz — Python sahifa kabi yuqoridan pastga o'qiydi. 1-qator birinchi chiqishini ko'rish uchun Ishga tushirish ni bosing!"
+        }
+      }
+    },
+    {
+      "id": "step-4-anatomy",
+      "order": 4,
+      "kind": "anatomy",
+      "scene": "coffee-board",
+      "title": {
+        "en": "Inside One Line",
+        "uz": "Tanish qator tahlili"
+      },
+      "question": {
+        "en": "Why does `print(\"Order 07\")` need `print`, parentheses `( )`, and quotes `\" \"`?",
+        "uz": "Nima uchun `print(\"Order 07\")` da `print`, qavslar `( )` va qo'shtirnoqlar `\" \"` kerak?"
+      },
+      "actionPrompt": {
+        "en": "Inspect each part below, then press Run to compare the code against the board.",
+        "uz": "Quyidagi har bir qismni ko'rib chiqing, so'ng kod va tablo natijasini solishtirish uchun Ishga tushirish ni bosing."
+      },
+      "takeaway": {
+        "en": "Quotes live only in code to mark text boundaries — the screen shows only the clean text inside them.",
+        "uz": "Qo'shtirnoqlar faqat kodda matn chegarasini belgilash uchun yoziladi — ekranda esa ularning ichidagi toza matn ko'rinadi."
+      },
+      "snippetRef": "coffee_anatomy",
+      "conceptRef": "print-line-anatomy"
+    },
+    {
+      "id": "step-5-first-error",
+      "order": 5,
+      "kind": "first-error",
+      "scene": "coffee-board",
+      "title": {
+        "en": "Your First Error",
+        "uz": "Birinchi xato"
+      },
+      "question": {
+        "en": "What happens if we forget the closing quote in `print(\"Order 07)`?",
+        "uz": "`print(\"Order 07)` da yopuvchi qo'shtirnoqni unutib qo'ysak nima bo'ladi?"
+      },
+      "actionPrompt": {
+        "en": "Press Run to see how Python points to line 1, then add the missing `\"` and run again.",
+        "uz": "Python 1-qatorni qanday ko'rsatishini bilish uchun Ishga tushirish ni bosing, so'ng yetishmayotgan `\"` belgisini qo'yib qayta ishga tushiring."
+      },
+      "takeaway": {
+        "en": "Errors are normal clues, not failures. Python tells you the exact line and what symbol to check.",
+        "uz": "Xatolar — bu mag'lubiyat emas, balki aniq ishora. Python sizga aniq qator va nimani tekshirishni aytadi."
+      },
+      "snippetRef": "coffee_missing_quote",
+      "hints": [
+        {
+          "en": "Look right after `07` and before `)`: there is an opening `\"` before `Order`, so Python expects a matching `\"` at the end of the text.",
+          "uz": "`07` dan keyin va `)` dan oldingi joyga qarang: `Order` oldida ochuvchi `\"` bor, shuning uchun Python matn oxirida yopuvchi `\"` kutmoqda."
+        }
+      ]
+    },
+    {
+      "id": "step-6-cloakroom",
+      "order": 6,
+      "kind": "cloakroom-task",
+      "scene": "cloakroom-board",
+      "title": {
+        "en": "Cloakroom Board",
+        "uz": "Garderob tablosi"
+      },
+      "question": {
+        "en": "A university cloakroom board must show the ticket number first and the status message second. Can you fix the order?",
+        "uz": "Universitet garderobi tablosida avval talon raqami, keyin xabar chiqishi kerak. Tartibni to'g'rilay olasizmi?"
+      },
+      "actionPrompt": {
+        "en": "Change the Python code so the ticket number prints on line 1 and the message prints on line 2, then press Run.",
+        "uz": "1-qatorda talon raqami, 2-qatorda esa xabar chiqishi uchun Python kodini o'zgartiring va Ishga tushirish ni bosing."
+      },
+      "takeaway": {
+        "en": "You transferred the exact same Python idea — `print()` and top-to-bottom order — to a brand new real-world scene!",
+        "uz": "Siz aynan o'sha Python g'oyasini — `print()` va yuqoridan pastga tartibni — mutlaqo yangi hayotiy vaziyatda qo'lladingiz!"
+      },
+      "snippetRef": "cloakroom_task",
+      "allowSwapLines": true,
+      "goalLines": {
+        "first": {
+          "en": "Line 1: Ticket number (e.g. Ticket 14)",
+          "uz": "1-qator: Talon raqami (masalan, Ticket 14)"
+        },
+        "second": {
+          "en": "Line 2: Status message (e.g. Coat ready)",
+          "uz": "2-qator: Holat xabari (masalan, Coat ready)"
+        }
+      },
+      "hints": [
+        {
+          "en": "Hint 1: Right now `print(\"Coat ready\")` is on line 1, so the message appears before the ticket number.",
+          "uz": "1-maslahat: Hozir `print(\"Coat ready\")` 1-qatorda turibdi, shuning uchun xabar talon raqamidan oldin chiqmoqda."
+        },
+        {
+          "en": "Hint 2: Move `print(\"Ticket 14\")` above `print(\"Coat ready\")` (or write your own ticket number first and message second), then click Run.",
+          "uz": "2-maslahat: `print(\"Ticket 14\")` ni `print(\"Coat ready\")` dan yuqoriga ko'chiring (yoki o'zingizning talon raqamingizni 1-qatorga yozing), so'ng Ishga tushirish ni bosing."
+        }
+      ]
+    }
+  ],
+  "instructorNotes": {
+    "hook": {
+      "en": "Open Step 1 on the projector before explaining any vocabulary. Ask the room: 'We have never written Python before — what do you think appears on the coffee screen if I press Run?' Press Run and let them see Order 07 light up in under 3 seconds.",
+      "uz": "Atamalarni tushuntirishdan oldin 1-bosqichni proyektorda oching. Auditoriyadan so'rang: 'Hali Python yozmaganmiz — Ishga tushirish ni bossam qahvaxona ekranida nima chiqadi?' Tugmani bosing va 3 soniyada Order 07 yonishini ko'rsating."
+    },
+    "intentionalError": {
+      "title": {
+        "en": "Step 5 Demo: Missing Closing Quote",
+        "uz": "5-bosqich ko'rsatuvi: Yopuvchi qo'shtirnoq tushib qolgan"
+      },
+      "code": "print(\"Order 07)",
+      "takeaway": {
+        "en": "Show that Python does not break the computer — it points straight to Line 1 and gives a clear EN/UZ clue. Let a student tell you where to place the missing quote.",
+        "uz": "Python kompyuterni buzmasligini ko'rsating — u aniq 1-qatorni va EN/UZ maslahatini beradi. Yetishmayotgan qo'shtirnoqni qayerga qo'yishni talabalardan so'rang."
+      }
+    },
+    "pacingCue": {
+      "en": "0–2 min: Step 1 live Run. 2–5 min: Step 2 own edit on laptops/phones. 5–8 min: Step 3 predict + Pause between frames on projector + Swap lines. 8–10 min: Step 4 anatomy. 10–12 min: Step 5 fix first error. 12–15 min: Step 6 Cloakroom solo task.",
+      "uz": "0–2 daq: 1-bosqich jonli Run. 2–5 daq: 2-bosqich o'zgarish. 5–8 daq: 3-bosqich bashorat + qatorlar orasida pauza + almashtirish. 8–10 daq: 4-bosqich tahlil. 10–12 daq: 5-bosqich xatoni tuzatish. 12–15 daq: 6-bosqich Garderob vazifasi."
+    },
+    "commonQuestions": [
+      {
+        "q": {
+          "en": "Does it matter whether I use single quotes '...' or double quotes \"...\"?",
+          "uz": "Bittalik '...' yoki qo'shtirnoq \"...\" ishlatishning farqi bormi?"
+        },
+        "a": {
+          "en": "Both work in Python as long as the opening and closing quotes match! Double quotes \"...\" are handy in Uzbek Latin because words like O'zbekiston contain apostrophes.",
+          "uz": "Boshlanish va tugash belgilari bir xil bo'lsa, ikkalasi ham ishlaydi! O'zbek lotin yozuvida o', g' belgilari borligi uchun qo'shtirnoq \"...\" ishlatish qulayroq."
+        }
+      },
+      {
+        "q": {
+          "en": "Why didn't the board change right after I typed?",
+          "uz": "Nega yozganimdan keyin tablo darhol o'zgarmadi?"
+        },
+        "a": {
+          "en": "Editing only changes the draft. Pressing Run tells Python to execute the updated code — notice the 'Previous run' reminder whenever you edit.",
+          "uz": "Tahrirlash faqat qoralamani o'zgartiradi. Yangilangan kodni bajarish uchun Ishga tushirish tugmasini bosish kerak — tahrirlanganda «Oldingi ishga tushirish» eslatmasi chiqadi."
+        }
+      }
+    ]
+  }
+}

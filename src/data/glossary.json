@@ -1,0 +1,222 @@
+[
+  {
+    "id": "variable",
+    "category": "concept",
+    "term": "Variable (O'zgaruvchi)",
+    "title": {
+      "en": "Variable Assignment (=)",
+      "uz": "O'zgaruvchiga qiymat berish (=)"
+    },
+    "explanation": {
+      "en": "A named label pointing to a value stored in memory. In Python, = means 'store the right side into the name on the left', not mathematical equality.",
+      "uz": "Xotiradagi qiymatga biriktirilgan nom. Python'da = belgisi matematik tenglik emas, balki 'o'ng tomondagi qiymatni chap tomondagi nomga saqlash' degani."
+    },
+    "example": "principal = 10_000_000\nannual_rate = 0.22"
+  },
+  {
+    "id": "int-float",
+    "category": "concept",
+    "term": "int & float",
+    "title": {
+      "en": "Integers vs Floating-Point Numbers",
+      "uz": "Butun (int) va haqiqiy o'nlik (float) sonlar"
+    },
+    "explanation": {
+      "en": "int stores whole numbers (years = 3), while float stores decimals (rate = 0.18). Dividing with / always produces a float in Python 3.",
+      "uz": "int butun sonlarni (years = 3), float esa o'nlik kasr sonlarni (rate = 0.18) saqlaydi. Python 3 da / bilan bo'lish har doim float qaytaradi."
+    },
+    "example": "years = 3        # int\nrate = 0.18      # float\nhalf = 1 / 2     # 0.5 (float)"
+  },
+  {
+    "id": "str",
+    "category": "concept",
+    "term": "str (String)",
+    "title": {
+      "en": "Text String",
+      "uz": "Matn turi (str)"
+    },
+    "explanation": {
+      "en": "Text enclosed in single '...' or double \"...\" quotes. Even digits inside quotes like \"500\" are text, not numbers, until converted.",
+      "uz": "Bittalik '...' yoki qo'shtirnoq \"...\" ichidagi matn. Hatto \"500\" kabi qo'shtirnoq ichidagi raqamlar ham o'zgartirilmaguncha son emas, matn hisoblanadi."
+    },
+    "example": "currency = \"UZS\"\n\"100\" + \"50\"  # \"10050\" (text joined!)"
+  },
+  {
+    "id": "fstring",
+    "category": "concept",
+    "term": "f-string",
+    "title": {
+      "en": "Formatted String Literal",
+      "uz": "Formatlangan matn (f-string)"
+    },
+    "explanation": {
+      "en": "Prefix a string with f to insert variables and format numbers directly inside {curly_braces}, such as :.2f for 2 decimal places or :,.2f for thousands separators.",
+      "uz": "Matn oldiga f qo'yib, {jingalak_qavs} ichida o'zgaruvchilarni chiqarish mumkin: :.2f (2 xona aniqlik) yoki :,.2f (minglik ajratgich)."
+    },
+    "example": "amount = 14887.712\nprint(f\"Final: {amount:,.2f} USD\")"
+  },
+  {
+    "id": "power-op",
+    "category": "concept",
+    "term": "** vs ^",
+    "title": {
+      "en": "Exponentiation Operator (**)",
+      "uz": "Darajaga ko'tarish operatori (**)"
+    },
+    "explanation": {
+      "en": "In Excel or math notation you write ^ for powers, but in Python ** raises a number to a power. The ^ symbol in Python is bitwise XOR!",
+      "uz": "Excel yoki matematikada daraja uchun ^ ishlatiladi, lekin Python'da daraja ** bilan yoziladi. Python'dagi ^ belgisi butunlay boshqa (bitwise XOR) amal!"
+    },
+    "example": "growth = (1 + 0.12) ** 5  # Correct\n# Never use ^ for powers!"
+  },
+  {
+    "id": "input-fn",
+    "category": "function",
+    "term": "input()",
+    "title": {
+      "en": "Reading User Input",
+      "uz": "Foydalanuvchidan qiymat olish"
+    },
+    "explanation": {
+      "en": "Reads one line of text from the user (or the Test Inputs box) and ALWAYS returns a string (str). Wrap with float() or int() for math.",
+      "uz": "Foydalanuvchidan (yoki Test Inputs qutisidan) bir qator matn o'qiydi va HAR DOIM str qaytaradi. Hisoblash uchun float() yoki int() bilan o'rang."
+    },
+    "example": "uzs = float(input(\"Amount in UZS: \"))"
+  },
+  {
+    "id": "round-fn",
+    "category": "function",
+    "term": "round(x, n)",
+    "title": {
+      "en": "Rounding Numbers",
+      "uz": "Sonni yaxlitlash"
+    },
+    "explanation": {
+      "en": "Rounds number x to n decimal places. Essential for financial amounts (USD cents = 2 decimals) and interest percentages.",
+      "uz": "x sonini verguldan keyin n xonagacha yaxlitlaydi. Moliyaviy summalar (USD sentlar = 2 xona) va foizlar uchun juda muhim."
+    },
+    "example": "usd = round(12850000 / 12850, 2)  # 1000.0"
+  },
+  {
+    "id": "type-fn",
+    "category": "function",
+    "term": "type(x)",
+    "title": {
+      "en": "Inspecting Data Type",
+      "uz": "Ma'lumot turini tekshirish"
+    },
+    "explanation": {
+      "en": "Tells you whether a variable holds an int, float, or str. Use print(type(x)) when debugging unexpected calculations.",
+      "uz": "O'zgaruvchida int, float yoki str saqlanganini ko'rsatadi. Kutilmagan hisoblash xatolarini topishda print(type(x)) ishlating."
+    },
+    "example": "print(type(12.5))  # <class 'float'>"
+  },
+  {
+    "id": "type-error",
+    "category": "traceback",
+    "term": "TypeError",
+    "title": {
+      "en": "TypeError — Incompatible Types",
+      "uz": "TypeError — Turlar mos emas"
+    },
+    "explanation": {
+      "en": "Happens when you do arithmetic between a string and a number, e.g., input() * 1.15 without calling float().",
+      "uz": "Matn va son ustida arifmetik amal bajarilganda chiqadi — masalan, float() siz input() * 1.15 yozilganda."
+    },
+    "example": "\"1000\" * 1.15  # TypeError!",
+    "fixTip": {
+      "en": "Convert the string first: float(\"1000\") * 1.15",
+      "uz": "Avval matnni songa aylantiring: float(\"1000\") * 1.15"
+    }
+  },
+  {
+    "id": "syntax-error",
+    "category": "traceback",
+    "term": "SyntaxError",
+    "title": {
+      "en": "SyntaxError — Invalid Python Grammar",
+      "uz": "SyntaxError — Grammatika xatosi"
+    },
+    "explanation": {
+      "en": "Python cannot parse your line because of a missing parenthesis, quote, operator, or colon (:).",
+      "uz": "Qavs, qo'shtirnoq, amal belgisi yoki ikki nuqta (:) yetishmagani sababli Python kodni tushuna olmadi."
+    },
+    "example": "print(f\"Total: {total\"  # missing } and )",
+    "fixTip": {
+      "en": "Check matching quotes, parentheses, and curly braces on the reported line and the line above.",
+      "uz": "Ko'rsatilgan qator va undan oldingi qatorda qavs hamda qo'shtirnoqlar juftligini tekshiring."
+    }
+  },
+  {
+    "id": "indentation-error",
+    "category": "traceback",
+    "term": "IndentationError",
+    "title": {
+      "en": "IndentationError — Wrong Leading Spaces",
+      "uz": "IndentationError — Noto'g'ri surish (probel)"
+    },
+    "explanation": {
+      "en": "Python groups code blocks strictly by 4-space indentation. Extra spaces at the start of a normal line or missing spaces after a colon trigger this error.",
+      "uz": "Python bloklarni 4 ta probel orqali ajratadi. Oddiy qator boshidagi ortiqcha probel yoki : dan keyin surish yo'qligi shu xatoni beradi."
+    },
+    "example": "if rate > 0:\nprint(rate)  # Needs 4 spaces!",
+    "fixTip": {
+      "en": "Indent lines inside if/for/def by exactly 4 spaces.",
+      "uz": "if/for/def ichidagi qatorlarni aynan 4 ta probelga suring."
+    }
+  },
+  {
+    "id": "name-error",
+    "category": "traceback",
+    "term": "NameError",
+    "title": {
+      "en": "NameError — Unknown Variable Name",
+      "uz": "NameError — Noma'lum o'zgaruvchi nomi"
+    },
+    "explanation": {
+      "en": "You used a variable name that has not been assigned yet or contains a typo (principal vs Principal).",
+      "uz": "Hali yaratilmagan yoki imlo xatosi bilan yozilgan o'zgaruvchi nomi ishlatildi (principal va Principal har xil)."
+    },
+    "example": "print(totl)  # typo for total",
+    "fixTip": {
+      "en": "Match the exact spelling and lowercase/uppercase letters of your variable.",
+      "uz": "O'zgaruvchi nomining imlosi va katta-kichik harflarini aniq moslang."
+    }
+  },
+  {
+    "id": "value-error",
+    "category": "traceback",
+    "term": "ValueError",
+    "title": {
+      "en": "ValueError — Cannot Convert Value",
+      "uz": "ValueError — Qiymatni aylantirib bo'lmadi"
+    },
+    "explanation": {
+      "en": "Calling float() or int() on text that contains letters, spaces, currency signs, or commas like \"12,800\".",
+      "uz": "Harflar, valyuta belgilari yoki vergul bor matnga (masalan \"12,800\") float() yoki int() qo'llanganda chiqadi."
+    },
+    "example": "float(\"12,800\")  # ValueError!",
+    "fixTip": {
+      "en": "Write plain numeric strings like \"12800\" or \"12800.50\" without commas.",
+      "uz": "Sonlarni vergulsiz yozing: \"12800\" yoki \"12800.50\"."
+    }
+  },
+  {
+    "id": "zero-division-error",
+    "category": "traceback",
+    "term": "ZeroDivisionError",
+    "title": {
+      "en": "ZeroDivisionError — Division by Zero",
+      "uz": "ZeroDivisionError — Nolga bo'lish"
+    },
+    "explanation": {
+      "en": "Occurs when the denominator in / or // evaluates to 0.",
+      "uz": "/ yoki // amalining maxraji 0 ga teng bo'lganda yuzaga keladi."
+    },
+    "example": "usd = uzs / 0  # ZeroDivisionError!",
+    "fixTip": {
+      "en": "Verify that exchange_rate or n is greater than 0 before dividing.",
+      "uz": "Bo'lishdan oldin exchange_rate yoki n qiymati 0 dan katta ekanligini tekshiring."
+    }
+  }
+]

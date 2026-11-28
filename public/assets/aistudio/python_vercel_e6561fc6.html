@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инженерная архитектура сайта курса Python на Vercel: каждая деталь работы системы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Utilitarian · Deep Engineering & UX Architecture Spec · Compact answer-first hero ·
+  Core System Architecture SVG → 7 Hidden Engineering Edge Cases (Table 1) →
+  Instructor Mode vs Student Mode Split (Table 2) → Auto-Discovery Lesson JSON & Vercel Deploy (Table 3) →
+  Dark Full-Bleed Band with Upgraded Master Prompt V2 → Verification Checklist ·
+  IBM Plex Sans + JetBrains Mono ·
+  Cool Technical Grey (#F4F6F8) with Deep Indigo (#4338CA / #312E81) & Emerald (#047857 / #065F46) ·
+  0px radius · Emphasis moment: "5 сек / 0 серверов" inline hero metric ·
+  Signature element: Dark Full-Bleed Band with Upgraded Production Master Prompt V2 ·
+  Chart type: Inline SVG System Runtime & Data-Flow Architecture Diagram
+*/
+
+:root {
+  --paper: #F4F6F8;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #334155;
+  --hair: #CBD5E1;
+  --accent: #4338CA;
+  --accent-text: #312E81;
+  --accent-2: #047857;
+  --accent-2-text: #065F46;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.64;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 56px clamp(24px, 10.4vw, 112px) 84px;
+  overflow-x: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.col-12 { grid-column: 1 / -1; }
+.col-8 { grid-column: 1 / span 8; }
+.col-4-r { grid-column: 9 / span 4; }
+.col-4-l { grid-column: 1 / span 4; }
+.col-8-r { grid-column: 5 / span 8; }
+.measure { max-width: 68ch; }
+
+/* Utilitarian Typography */
+h1 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h2 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 17.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+
+p:last-child { margin-bottom: 0; }
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.87em;
+  color: var(--accent-text);
+}
+
+/* Compact Answer-First Hero */
+.hero-bar {
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+  align-items: end;
+}
+
+.hero-metric {
+  border-left: 1px solid var(--hair);
+  padding-left: 24px;
+}
+
+.emphasis-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: clamp(44px, 4.5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.emphasis-caption {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--mute);
+}
+
+/* Sections (dense utilitarian rhythm) */
+.sec {
+  margin-top: 68px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hair);
+}
+
+.sec-tight {
+  margin-top: 44px;
+}
+
+/* Open multi-column strips (0 cards) */
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.strip-item {
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-item-indigo {
+  padding-top: 16px;
+  border-top: 2px solid var(--accent);
+}
+
+.strip-item-emerald {
+  padding-top: 16px;
+  border-top: 2px solid var(--accent-2);
+}
+
+/* Figures */
+figure { margin: 0; }
+
+.fig-title {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+figcaption {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+/* Lists */
+ul.clean-list, ol.clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+ol.clean-list { counter-reset: step; }
+
+ul.clean-list li, ol.clean-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 11px;
+  color: var(--ink2);
+}
+
+ol.clean-list li::before {
+  counter-increment: step;
+  content: counter(step) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent-text);
+}
+
+ul.clean-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+/* Open Tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+thead th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 2px solid var(--hair);
+}
+
+td.strong-cell {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+td.mono-col {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--accent-text);
+}
+
+/* Full-Bleed Dark Band for Master Prompt V2 (max 1) */
+.dark-band {
+  margin: 76px calc(-1 * clamp(24px, 10.4vw, 112px)) 0;
+  padding: 64px clamp(24px, 10.4vw, 112px) 72px;
+  background: #0F172A;
+  color: #F8FAFC;
+}
+
+.dark-band h2, .dark-band h3 { color: #FFFFFF; }
+.dark-band p { color: #CBD5E1; }
+.dark-band code { color: #6EE7B7; }
+
+.master-prompt {
+  margin-top: 24px;
+  padding: 0 0 0 22px;
+  border-left: 3px solid #6EE7B7;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.64;
+  color: #E2E8F0;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .col-8, .col-4-r, .col-4-l, .col-8-r { grid-column: 1 / -1; }
+  .hero-metric {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .cols-3, .cols-2 { grid-template-columns: 1fr; gap: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header class="grid hero-bar">
+  <div class="col-8">
+    <h1>Как сайт будет работать под капотом: каждая инженерная и UX-деталь</h1>
+    <p class="deck">Разбор всех скрытых подводных камней, на которых ломаются обычные учебные сайты на Vercel: работа <code>input()</code> в браузере, защита от бесконечных циклов, офлайн-кэш на слабом Wi-Fi, скрытый режим преподавателя с QR-кодом и автоматическое добавление новых уроков.</p>
+  </div>
+  <div class="col-4-r hero-metric">
+    <span class="emphasis-num">5 сек</span>
+    <div class="emphasis-caption">жёсткий тайм-аут Web Worker на выполнение кода студента: бесконечный <code>while True:</code> никогда не «повесит» браузер в аудитории.</div>
+  </div>
+</header>
+
+<section class="sec-tight grid">
+  <figure class="col-12">
+    <p class="fig-title">Вся логика Python, автопроверки и сохранения прогресса работает локально в браузере студента — сервер Vercel отдаёт только статику</p>
+    <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Схема потоков данных между интерфейсом React, Web Worker с Pyodide, хранилищем LocalStorage и Vercel CDN">
+      <!-- Top layer: Vercel CDN -->
+      <rect x="200" y="20" width="280" height="58" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <text x="340" y="45" fill="#0F172A" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Vercel Edge CDN (Статика)</text>
+      <text x="340" y="65" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12.5" text-anchor="middle">HTML + JS + lessons/*.json</text>
+
+      <!-- Arrow down from CDN to React UI -->
+      <line x1="340" y1="78" x2="340" y2="118" stroke="#4338CA" stroke-width="2"/>
+      <polygon points="334,114 346,114 340,124" fill="#4338CA"/>
+      <text x="354" y="104" fill="#312E81" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">1 загрузка → кэш в браузере</text>
+
+      <!-- Middle layer: React Main Thread -->
+      <rect x="40" y="124" width="600" height="82" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
+      <text x="60" y="150" fill="#312E81" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700">Главный поток браузера (React 19 + CodeMirror 6 + Framer Motion)</text>
+      <text x="60" y="172" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13.5">• Переключатель EN / UZ (код не стирается)   • Режим преподавателя (?teacher=1)</text>
+      <text x="60" y="192" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13.5">• Drag+Click задачи Парсонса   • Интерактивный ввод для input()   • QR-код урока</text>
+
+      <!-- Left branch down: LocalStorage -->
+      <line x1="160" y1="206" x2="160" y2="262" stroke="#047857" stroke-width="2"/>
+      <polygon points="154,258 166,258 160,268" fill="#047857"/>
+      <text x="172" y="240" fill="#065F46" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">Автосохранение</text>
+
+      <rect x="40" y="268" width="245" height="92" fill="#FFFFFF" stroke="#047857" stroke-width="1.8"/>
+      <text x="162" y="294" fill="#065F46" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">LocalStorage + Cache API</text>
+      <text x="162" y="316" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">Код каждой задачи по ID</text>
+      <text x="162" y="335" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">Прогресс модулей и язык</text>
+      <text x="162" y="353" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">Работает без логина и БД</text>
+
+      <!-- Right branch down: Web Worker + Pyodide -->
+      <line x1="485" y1="206" x2="485" y2="262" stroke="#4338CA" stroke-width="2"/>
+      <polygon points="479,258 491,258 485,268" fill="#4338CA"/>
+      <text x="498" y="240" fill="#312E81" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600">postMessage (5с таймер)</text>
+
+      <rect x="330" y="268" width="310" height="92" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <text x="485" y="294" fill="#0F172A" font-family="IBM Plex Sans, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Web Worker: Pyodide (CPython 3.12)</text>
+      <text x="485" y="316" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">Запуск кода + перехват stdout/stderr</text>
+      <text x="485" y="335" fill="#1E293B" font-family="IBM Plex Sans, sans-serif" font-size="13" text-anchor="middle">Пошаговые assert-тесты → JSON-отчёт</text>
+      <text x="485" y="353" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">worker.terminate() при зависании</text>
+    </svg>
+    <figcaption>Архитектура нулевого бэкенда: даже если 200 студентов одновременно запустят циклы, нагрузка на Vercel равна нулю — каждый ноутбук считает свой Python сам.</figcaption>
+  </figure>
+</section>
+
+<section class="sec grid">
+  <div class="col-12">
+    <h2>7 критических технических деталей, о которых забывают при сборке</h2>
+    <p class="measure">Если просто попросить нейросеть «сделай сайт с Pyodide», она соберёт красивый макет, который сломается на первом же уроке. Ниже — 7 конкретных проблем и точные инженерные решения, которые мы закладываем сразу в Master Prompt V2.</p>
+  </div>
+  <div class="col-12 table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Проблема в реальной аудитории</th>
+          <th>Что сломается без защиты</th>
+          <th>Как делаем правильно</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong-cell">1. Функция <code>input()</code> в Python</td>
+          <td>В обычном Web Worker вызов <code>input("Summa: ")</code> падает с <code>OSError</code> или намертво блокирует поток.</td>
+          <td>Используем <strong>2-уровневое решение</strong>: в <code>vercel.json</code> включаем заголовки <code>COOP/COEP</code> для <code>SharedArrayBuffer</code> (настоящий синхронный ввод прямо в консоли), а если браузер его не поддерживает — включаем поле «Pre-filled Inputs» под редактором или аккуратный fallback.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">2. Бесконечный цикл <code>while True:</code></td>
+          <td>Студент забыл написать <code>i += 1</code> — вкладка браузера зависает, весь написанный код теряется.</td>
+          <td>Pyodide живёт в отдельном <code>Web Worker</code> с таймером <strong>5 секунд</strong> и кнопкой <strong>Stop ⏹</strong>. При срабатывании Worker убивается (<code>terminate()</code>), тут же пересоздаётся, а студент видит дружелюбную подсказку на EN/UZ.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">3. Медленный Wi-Fi в университете</td>
+          <td>25 человек открыли Урок 1 в одну секунду и 15 секунд смотрят на белый экран загрузки Pyodide (10+ МБ).</td>
+          <td><strong>Фоновая предзагрузка</strong> начинается ещё на главной странице <code>/</code>, пока вы говорите вступительное слово. Плюс закреплённый URL CDN кэшируется браузером: на всех следующих уроках и даже при обрыве Wi-Fi Python стартует мгновенно.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">4. Переключение языка EN ↔ UZ</td>
+          <td>Если привязать состояние редактора к компоненту языка, при клике на UZ код студента сбросится к стартовому.</td>
+          <td>Код хранится в глобальном state + <code>localStorage</code> по ключу <code>code:{lessonId}:{exerciseId}</code>, полностью независимо от языка. Переключаются только тексты вокруг редактора.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">5. Непонятные ошибки автотестов</td>
+          <td>Голый <code>AssertionError</code> пугает новичка: он не понимает, где ошибся — в формуле или в округлении.</td>
+          <td>Движок проверки прогоняет каждый тест по очереди в <code>try/except</code> и возвращает массив статусов: ✅ «Формула верна» / ❌ «Округлите до 2 знаков через <code>round(x, 2)</code>». Поддерживаются тесты как по <code>stdout</code> (для Урока 1), так и по переменным/функциям.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">6. Задачи Парсонса на тачпаде</td>
+          <td>Чистый drag-and-drop на дешёвом тачпаде или смартфоне постоянно срывается, особенно с отступами Python.</td>
+          <td><strong>Гибридный виджет Парсонса</strong>: работает и перетаскиванием, и кнопками <code>↑ ↓</code> (порядок) + <code>← →</code> (отступ ровно по 4 пробела с вертикальными направляющими линиями).</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">7. Помощь дома через Telegram</td>
+          <td>Студент дома застрял и шлёт вам в Telegram размытое фото экрана с телефона.</td>
+          <td>Кнопка <strong>«Ask for Help / Yordam so'rash»</strong> в один клик копирует в буфер аккуратный блок: название урока + код студента + текст ошибки. Ему остаётся нажать <code>Ctrl+V</code> в ваш учебный чат.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec grid">
+  <div class="col-12">
+    <h2>Два лица одного сайта: Режим преподавателя vs Режим студента</h2>
+    <p class="measure">Вы и ваши однокурсники открываете <strong>один и тот же URL на Vercel</strong>, но вам нужны инструменты управления уроком, которых студенты видеть не должны. Вместо сложной авторизации и паролей мы делаем скрытый <strong>Instructor Mode</strong> (включается добавлением <code>?teacher=1</code> к ссылке или горячей клавишей <code>Shift + Alt + T</code>).</p>
+  </div>
+  <div class="col-12 table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Возможность</th>
+          <th>Что видит студент (по умолчанию)</th>
+          <th>Что видите вы (Instructor Mode)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong-cell">PRIMM-вопрос (Predict)</td>
+          <td>Видит код и 4 варианта ответа; объяснение открывается только после выбора.</td>
+          <td>Кнопка <strong>«Hide / Reveal Poll Answer»</strong> + встроенный таймер на 45с / 90с для парного обсуждения (Peer Instruction) прямо поверх экрана.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">Вход группы на урок</td>
+          <td>Открывает сайт по ссылке или QR-коду.</td>
+          <td>Клавиша <code>Shift + Q</code> открывает огромный <strong>QR-код текущего урока</strong> прямо на проекторе — весь зал переходит на нужную страницу за 3 секунды.</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">Шпаргалка ведущего</td>
+          <td>Полностью скрыта из интерфейса.</td>
+          <td>Клавиша <code>Shift + N</code> открывает компактную плавающую панель с вашими заметками к уроку (какой вопрос задать, какую намеренную ошибку показать).</td>
+        </tr>
+        <tr>
+          <td class="strong-cell">Вид на проекторе</td>
+          <td>Обычная 3-колоночная студия (шрифт кода 14–15 px).</td>
+          <td>Клавиша <code>Shift + P</code> включает <strong>Projector Mode</strong>: скрывает сайдбар, увеличивает код до 23 px и переключает при необходимости в контрастную светлую тему.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec grid">
+  <div class="col-12">
+    <h2>Как вы будете добавлять новые уроки и обновлять сайт за 2 минуты</h2>
+    <p class="measure">Поскольку вы будете вести уроки постепенно («сначала часть, потом ещё и ещё»), архитектура контента должна исключать любую рутину. Мы используем встроенный механизм Vite <code>import.meta.glob('./lessons/*.json', { eager: true })</code> — сайт сам находит все файлы уроков в папке.</p>
+  </div>
+  <div class="col-12 cols-3">
+    <div class="strip-item-indigo">
+      <h3>Шаг 1: Генерируем JSON здесь</h3>
+      <p>Перед новым занятием вы пишете мне: «Сделай Модуль 2, Урок 1 про <code>if/elif/else</code>». Я выдаю готовый проверенный файл <code>m02-l01.json</code> сразу с EN, UZ, задачами Парсонса, автотестами и вашими заметками ведущего.</p>
+    </div>
+    <div class="strip-item-emerald">
+      <h3>Шаг 2: Кладём файл в GitHub</h3>
+      <p>Вы добавляете <code>m02-l01.json</code> в папку <code>src/data/lessons/</code> (можно даже прямо через веб-интерфейс GitHub без терминала!) и меняете у Модуля 2 флаг <code>comingSoon: false</code>.</p>
+    </div>
+    <div class="strip-item">
+      <h3>Шаг 3: Автодеплой Vercel</h3>
+      <p>Через 25–30 секунд Vercel автоматически пересобирает проект. Новый урок сразу появляется в меню, в карте модулей на главной и получает собственный QR-код.</p>
+    </div>
+  </div>
+
+  <div class="col-12 table-wrap" style="margin-top: 32px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Папка / файл проекта</th>
+          <th>Назначение</th>
+          <th>Трогаете ли после запуска?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono-col">src/data/lessons/*.json</td>
+          <td>Все уроки курса (EN + UZ + PRIMM + Parsons + тесты + заметки преподавателя).</td>
+          <td><strong>Да</strong> — просто добавляете сюда новые файлы по мере роста курса.</td>
+        </tr>
+        <tr>
+          <td class="mono-col">src/data/glossary.json</td>
+          <td>Двуязычный словарь терминов Python и расшифровка частых <code>Traceback</code>-ошибок.</td>
+          <td><strong>Иногда</strong> — дополняете новыми терминами при переходе к циклам/функциям.</td>
+        </tr>
+        <tr>
+          <td class="mono-col">src/workers/pyodideWorker.ts</td>
+          <td>Изолированный движок CPython 3.12, 5-секундный watchdog и раннер тестов.</td>
+          <td><strong>Нет</strong> — настраивается один раз на старте.</td>
+        </tr>
+        <tr>
+          <td class="mono-col">vercel.json</td>
+          <td>SPA-роутинг (<code>/(.*) → /index.html</code>) + заголовки кэширования и безопасности.</td>
+          <td><strong>Нет</strong> — настраивается один раз на старте.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dark-band">
+  <div class="grid">
+    <div class="col-12">
+      <h2>Усиленный Master Prompt V2 для ChatGPT (Production-Ready)</h2>
+      <p class="measure">Эта версия промпта закрывает все 7 инженерных деталей выше: безопасный <code>input()</code>, 5-секундный watchdog против бесконечных циклов, фоновую предзагрузку Pyodide, скрытый Instructor Mode (<code>?teacher=1</code> + QR-код + таймер Peer Instruction + заметки ведущего), гибридный виджет Парсонса, пошаговый автогрейдер, кнопку копирования ошибки в Telegram и авто-подхват новых уроков через <code>import.meta.glob</code>.</p>
+    </div>
+    <div class="col-12">
+      <pre class="master-prompt">You are a Principal Frontend Design Engineer and CS Education Systems Architect. Build a production-grade, zero-backend, Vercel-deployable interactive Python teaching &amp; self-study web application for UDEA × Coventry University students (strong math/economics background, zero prior coding experience).
+
+=== 1. DUAL-MODE PRODUCT ARCHITECTURE ===
+1) STUDENT SELF-STUDY MODE (default):
+   - Bilingual EN / UZ (Uzbek Latin) interface with a smooth Sliding Pill toggle + optional inline "Peek other language" micro-button on theory paragraphs.
+   - CRITICAL: Editor code state is stored in React state + localStorage keyed ONLY by `code:${lessonId}:${exerciseId}` — switching EN ↔ UZ must NEVER clear or reset student code.
+   - Interactive Python 3.12 execution in-browser via Pyodide Web Worker, hybrid drag+click Parsons Problem widget, Faded Worked Examples, structured per-test auto-grader, and "Copy Code &amp; Error for Telegram Help" button.
+2) INSTRUCTOR LIVE TEACHING MODE (unlocked via `?teacher=1` URL param OR `Shift+Alt+T`, zero login):
+   - Projector Mode (`Shift+P`): collapses sidebar, scales theory to 20px and CodeMirror editor to 23px, maximizes contrast.
+   - Peer Instruction Classroom Timer: quick 45s (Silent Vote) and 90s (Neighbor Debate) countdown pill in the PRIMM Predict tab, plus Hide/Reveal Answer lock.
+   - Instant Lesson QR Code Modal (`Shift+Q`): generates a crisp SVG QR code of `window.location.href` (stripped of `?teacher=1`) so students scan and land on the exact lesson in 3 seconds.
+   - Instructor Cue Drawer (`Shift+N`): private slide-over showing `instructorNotes` from the lesson JSON (questions to ask, intentional error to demo live, pacing cues).
+
+=== 2. VISUAL SYSTEM &amp; UI MOTION (minimal.gallery + darkmodedesign + ui-motion-prompts) ===
+- Themes:
+  - Obsidian Dark (default): `#0B0D12` bg, `#131620` elevated panel, `#252B3B` 1px borders, `#F8FAFC` text, `#A8B5C8` muted text.
+  - High-Contrast Projector Light: `#F8FAFC` bg, `#FFFFFF` panel, `#CBD5E1` borders, `#0F172A` text.
+- Accents: Electric Violet (`#6E5BFF` / `#818CF8`) → Mint Cyan (`#38C6FF` / `#2DD4BF`) for active pills/run state; Emerald (`#10B981`) for passed tests; Warm Amber (`#F59E0B`) for friendly error explanations.
+- Typography (Google Fonts): `Space Grotesk` (headings), `IBM Plex Sans` (EN/UZ prose, 16px floor), `JetBrains Mono` (code/console/shortcuts).
+- Motion (Framer Motion, strictly honoring `useReducedMotion()`):
+  1. Sliding Pill (`layoutId`, spring stiffness 420, damping 30) on EN/UZ switcher &amp; PRIMM step tabs.
+  2. Bouncing Dots (3 dots `#6E5BFF`, `#5390FF`, `#38C6FF`, 0.14s stagger wave) + top-bar runtime status pill (`Loading Python...` → `Python 3.12 Ready ●`).
+  3. Button Morph + Soft Press (scale 0.97) on Run ▶ button + Stop ⏹ button while running.
+  4. Check Draw SVG stroke + 24-particle subtle burst when all auto-check tests pass.
+  5. Gentle 300ms horizontal shake (±5px) on failed test/error + bilingual EN/UZ Traceback Decoder card.
+  6. Bead Line vertical progress rail in sidebar + Odometer Roll numeric % completion counter.
+
+=== 3. BULLETPROOF PYODIDE WEB WORKER ENGINE ===
+Build `src/workers/pyodideWorker.ts` and `src/hooks/usePyodide.ts` with these mandatory safeguards:
+- Preload Pyodide in the background immediately when the user lands on `/` (pinned CDN version `https://cdn.jsdelivr.net/pyodide/v0.27.2/full/`) so Lesson 1 starts fast and browser caches the Wasm bundle for offline resilience.
+- Infinite Loop Watchdog: enforce a 5-second timeout per run. If exceeded OR user clicks Stop ⏹, call `worker.terminate()`, automatically spin up a fresh worker, and show a friendly EN/UZ message about checking `while` loops.
+- `input()` Support: intercept Python `input()` cleanly without crashing — support a "Test Inputs (one per line)" collapsible box right above the console that feeds `builtins.input` sequentially (with a clean friendly message if more inputs are requested than provided). This works 100% reliably across all browsers on Vercel without breaking cross-origin CDN scripts.
+- Structured Auto-Grader: execute student code capturing `stdout` via `io.StringIO()`, then execute each test case in `exercise.tests[]` inside isolated `try/except`, returning `Array&lt;{ id: string; passed: boolean; message?: string }&gt;`. Support both `stdout`-checking tests (for Lesson 1) and variable/function `assert` tests.
+- Friendly Traceback Decoder: parse common Python error types (`SyntaxError`, `IndentationError`, `TypeError`, `NameError`, `ZeroDivisionError`, `ValueError`, `IndexError`) and display a plain-language EN/UZ explanation beneath the raw Python traceback.
+
+=== 4. HYBRID PARSONS PROBLEM WIDGET ===
+Build `src/components/ParsonsWidget.tsx`:
+- Supports BOTH drag-and-drop AND accessible click controls (`↑` move up, `↓` move down, `←` outdent -4 spaces, `→` indent +4 spaces) so it works effortlessly on laptop trackpads and mobile devices.
+- Renders subtle vertical 4-space indent guide rails.
+- Checks both line order and required indentation level, highlighting exact misplaced or mis-indented lines with friendly EN/UZ feedback.
+
+=== 5. ZERO-FRICTION MODULAR CONTENT &amp; VERCEL CONFIG ===
+- Use Vite's `import.meta.glob('./lessons/*.json', { eager: true })` in `src/data/loadLessons.ts` so adding a new lesson is literally dropping `m02-l01.json` into `src/data/lessons/` and pushing to GitHub.
+- Define strict TypeScript interfaces in `src/types/lesson.ts` for:
+  - `LocalizedText = { en: string; uz: string }`
+  - `LessonData`: `id`, `moduleId`, `order`, `durationMinutes`, `title`, `subtitle`, `mathBridge`, `primm` (`predictCode`, `question`, `choices[]`, `correctIndex`, `explanation`), `liveExamples[]` (with auto-generated "Open in Python Tutor" link encoding the code), `parsons` (`prompt`, `lines[]` with `id`, `code`, `correctIndent`, optional `isDistractor`), `exercises[]` (`id`, `title`, `prompt`, `starterCode`, `sampleInputs?`, `hint`, `solutionCode`, `tests[]` with `id`, `label: LocalizedText`, `testCode`, `failHint: LocalizedText`), `bonusChallenge`, and `instructorNotes` (`hook`, `intentionalError`, `commonQuestions[]`).
+- Include `vercel.json` with SPA rewrite `/(.*) -&gt; /index.html`.
+- Dependencies: `react`, `react-dom`, `react-router-dom`, `framer-motion`, `lucide-react`, `@uiw/react-codemirror`, `@codemirror/lang-python`, `qrcode.react`, `tailwindcss`.
+
+=== 6. DELIVERABLE EXECUTION ORDER ===
+Do NOT skip code or write placeholder comments. Build cleanly in 4 steps:
+- Step 1: Project file tree, `package.json`, `vercel.json`, `tailwind.config.js`, and `src/types/lesson.ts`.
+- Step 2: Complete `src/workers/pyodideWorker.ts`, `src/hooks/usePyodide.ts`, `src/utils/errorDecoder.ts` (EN/UZ), and `src/data/loadLessons.ts`.
+- Step 3: Theme/Language/Instructor contexts + all animated UI components (`SlidingPill`, `BouncingDots`, `CheckDraw`, `ParsonsWidget`, `GlossaryDrawer`, `QRModal`, `PeerTimer`).
+- Step 4: Bento Home Hub (`/`), Split-Pane Lesson Studio (`/lesson/:lessonId` with all keyboard shortcuts `Ctrl+Enter`, `Shift+P`, `Shift+L`, `Shift+G`, `Shift+Q`, `Shift+N`, `Shift+R`), `src/data/glossary.json`, and 1 full working EN/UZ Lesson 1 (`src/data/lessons/m01-l01.json` — Compound Interest &amp; UZS/USD Converter) so `npm install &amp;&amp; npm run dev` works immediately.
+
+Start now with Step 1 and Step 2 in full, production-ready code.</pre>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

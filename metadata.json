@@ -1,0 +1,6 @@
+{
+  "name": "PyStudio — UDEA × Coventry Interactive Python",
+  "description": "Zero-backend bilingual (EN/UZ) interactive Python 3.12 teaching and self-study studio with in-browser Pyodide execution, Parsons problems, auto-grader, and live instructor classroom tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
